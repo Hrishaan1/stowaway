@@ -6,3 +6,5 @@ dev-dist
 .vercel
 *.log
 shots
+public/icons/*.png
+public/favicon.svg

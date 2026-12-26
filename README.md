@@ -30,14 +30,18 @@ npm install
 npm run dev       # local dev server
 npm run build     # type-check + production build (dist/)
 npm run preview   # serve the production build
+npm run icons     # regenerate public/icons/*.png and public/favicon.svg
 ```
+
+App icons are generated from vector art by `scripts/make-icons.mjs`, and that script runs automatically before `dev` and `build`.
 
 Open the printed URL. For the installable PWA and offline mode, use the production build (`npm run preview`) or the deployed site. A mid-round reload intentionally returns to the manifest; active rounds are never written to storage, so a revealed card cannot come back after a refresh.
 
 ## Tech
 
 - Vite + React + TypeScript
-- `vite-plugin-pwa` (Workbox service worker, web app manifest, icons)
+- `vite-plugin-pwa` (Workbox service worker, web app manifest)
+- `sharp` (build-time PNG icon generation, see `scripts/make-icons.mjs`)
 - Bundled fonts via Fontsource: Stardos Stencil, Barlow Condensed, IBM Plex Mono
 - No routing, no backend, no analytics
 
